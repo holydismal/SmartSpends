@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SmartSpend</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <h2>₱ SmartSpend</h2>
+    <p>Student Finance</p>
+    <nav aria-label="Main navigation">
+      <a href="#dashboard" class="active"><span class="nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span></a>
+      <a href="#expenses"><span class="nav-icon" aria-hidden="true">↗</span><span>Expenses</span></a>
+      <a href="#budget"><span class="nav-icon" aria-hidden="true">◎</span><span>My Budget</span></a>
+      <a href="#savings"><span class="nav-icon" aria-hidden="true">☆</span><span>Savings Goals</span></a>
+      <a href="#tips"><span class="nav-icon" aria-hidden="true">◆</span><span>Money Tips</span></a>
+    </nav>
+    <small>Spend wisely. Save consistently.</small>
+  </aside>
+  <main>
+    <header>
+      <div><small>YOUR PERSONAL MONEY COMPANION</small><h1 id="heading">Dashboard</h1></div>
+      <span id="today"></span>
+    </header>
+    <section id="dashboard" class="page">
+      <div class="hero">
+        <small>WELCOME TO SMARTSPEND</small>
+        <h2>Make every peso count.</h2>
+        <p>Track your spending, manage your allowance, and build better money habits.</p>
+      </div>
+      <div class="stats">
+        <article><small>Total Budget</small><h2 id="totalBudget">₱0.00</h2></article>
+        <article><small>Total Expenses</small><h2 id="totalSpent">₱0.00</h2></article>
+        <article><small>Remaining Balance</small><h2 id="remaining">₱0.00</h2></article>
+        <article><small>Savings Goals</small><h2 id="goalCount">0</h2></article>
+      </div>
+      <div class="dashboard-grid">
+        <article>
+          <h3>Monthly budget progress</h3>
+          <div class="track"><div id="progress"></div></div>
+          <p id="progressText">Set a budget to begin tracking.</p>
+        </article>
+        <article>
+          <h3>Recent expenses</h3>
+          <div id="recent">No expenses yet.</div>
+        </article>
+      </div>
+    </section>
+    </section>
+
+    <section id="expenses" class="page hide">
+      <h2>Expense tracker</h2>
+      <article>
+        <h3 id="formTitle">Add an expense</h3>
+        <form id="expenseForm">
+          <input id="expenseId" type="hidden">
+          <label>Expense name
+            <input id="expenseName" required placeholder="e.g. Lunch">
+          </label>
+          <label>Amount (₱)
+            <input id="expenseAmount" type="number" min=".01" step=".01" required>
+          </label>
+          <label>Category
+            <select id="category">
+              <option>Food</option>
+              <option>Transportation</option>
+              <option>School Supplies</option>
+              <option>Load / Internet</option>
+              <option>Personal</option>
+              <option>Entertainment</option>
+              <option>Others</option>
+            </select>
+          </label>
+          <label>Date
+            <input id="expenseDate" type="date" required>
+          </label>
+          <div class="form-actions">
+            <button>Save expense</button>
+            <button type="button" class="secondary hide" id="cancelEdit">Cancel</button>
+          </div>
+        </form>
+      </article>
+      <article>
+        <h3>Expense history</h3>
+        <input id="search" class="search" placeholder="Search expenses">
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Name</th><th>Category</th><th>Date</th><th>Amount</th><th>Action</th></tr></thead>
+            <tbody id="expenseRows"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section id="budget" class="page hide">
+      <h2>My budget</h2>
+      <article>
+        <h3>Set your monthly budget</h3>
+        <form id="budgetForm" class="budget-form">
+          <label>Monthly budget (₱)
+            <input id="budgetInput" type="number" min="0" step=".01" required>
+          </label>
+          <button>Save budget</button>
+        </form>
+        <p id="budgetSummary"></p>
+      </article>
+    </section>
+
+    <section id="savings" class="page hide">
+      <h2>Savings goals</h2>
+      <article>
+        <h3>Create a savings goal</h3>
+        <form id="goalForm">
+          <label>Goal name
+            <input id="goalName" required placeholder="e.g. New school bag">
+          </label>
+          <label>Target amount (₱)
+            <input id="goalTarget" type="number" min=".01" step=".01" required>
+          </label>
+          <label>Amount saved (₱)
+            <input id="goalSaved" type="number" min="0" step=".01" value="0">
+          </label>
+          <button>Add goal</button>
+        </form>
+      </article>
+      <div id="goals" class="goals-grid"></div>
+    </section>
+
+    <section id="tips" class="page hide">
+      <h2>Smart money tips</h2>
+      <div class="tips">
+        <article><h3>📝 Track every expense</h3><p>Small purchases can add up. Record them as they happen.</p></article>
+        <article><h3>🎯 Set a spending limit</h3><p>Plan how much you can spend before shopping or going out.</p></article>
+        <article><h3>🐷 Save regularly</h3><p>Set aside a little from every allowance.</p></article>
+        <article><h3>🛍️ Needs before wants</h3><p>Prioritize food, transport, and school needs.</p></article>
+        <article><h3>📅 Review your week</h3><p>Check your expense history and adjust your habits.</p></article>
+        <article><h3>💭 Think before buying</h3><p>Pause and consider if the purchase fits your budget.</p></article>
+      </div>
+    </section>
+
+    <footer>SmartSpend © 2026 · Made for students, one peso at a time.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
